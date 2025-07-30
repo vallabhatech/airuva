@@ -46,21 +46,21 @@ export default function HomePage() {
       location: "Mumbai",
       text: "RUVA helped me find the perfect saree for my sister's wedding. The AI understood exactly what I needed!",
       rating: 5,
-      image: "/self.jpg",
+      image: "/PriyaSharma.jpg",
     },
     {
       name: "Arjun Patel",
       location: "Bangalore",
       text: "Finally, an app that gets Indian fashion. The virtual try-on for kurtas is incredible!",
       rating: 5,
-      image: "/self.jpg",
+      image: "/Arjun Patel.png",
     },
     {
       name: "Meera Reddy",
       location: "Hyderabad",
       text: "Love how it suggests outfits for different festivals. It's like having a personal stylist!",
       rating: 5,
-      image: "/self.jpg",
+      image: "/Meera Reddy.jpeg",
     },
   ]
 
@@ -95,6 +95,13 @@ export default function HomePage() {
     }),
   }
 
+  const zoomableImages = [
+    { src: "/dis1.jpg", alt: "Image 1" },
+    { src: "/dis2.jpeg", alt: "Image 2" },
+    { src: "/dis3.jpeg", alt: "Image 3" },
+    { src: "/dis4.jpeg", alt: "Image 4" },
+  ]
+
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-purple-50 via-lavender-50 to-violet-50 overflow-hidden">
       <AnimatedBackgroundPattern pattern="dots" className="absolute inset-0 z-0" />
@@ -121,7 +128,7 @@ export default function HomePage() {
                 <Link href="/pricing" className="text-gray-700 hover:text-purple-600 transition-colors">
                   Pricing
                 </Link>
-                <Button variant="outline" className="border-purple-200 text-purple-600 hover:bg-purple-50 bg-transparent">
+                <Button variant="outline" className="border-purple-200 text-purple-600 hover:bg-purple-100 bg-transparent">
                   Sign In
                 </Button>
                 <Button
@@ -172,18 +179,16 @@ export default function HomePage() {
                 </div>
               </div>
 
+              {/* Replace upload box with zoomable image */}
               <div className="relative">
                 <div className="relative bg-gradient-to-br from-orange-100 to-pink-100 rounded-3xl p-8 shadow-2xl">
-                  <div className="aspect-[4/5] bg-white rounded-2xl shadow-lg overflow-hidden">
-                    <div className="h-full bg-gradient-to-br from-orange-200 via-pink-200 to-purple-200 flex items-center justify-center">
-                      <div className="text-center space-y-4">
-                        <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto shadow-lg">
-                          <Sparkles className="w-10 h-10 text-orange-500" />
-                        </div>
-                        <p className="text-gray-700 font-medium">AI Styling Preview</p>
-                        <p className="text-sm text-gray-600">Upload your photo to see magic happen</p>
-                      </div>
-                    </div>
+                  <div className="aspect-[4/5] bg-white rounded-2xl shadow-lg overflow-hidden group">
+                    <img
+                      src="/homeimage.jpg?cache-bust=1" // Prevent caching
+                      alt="Zoomable Preview"
+                      loading="lazy" // Lazy load the image
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    />
                   </div>
                   <div className="absolute -top-4 -right-4 bg-white rounded-full p-3 shadow-lg">
                     <Camera className="w-6 h-6 text-orange-500" />
@@ -236,39 +241,51 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* New Section with Animated Text Boxes */}
-        <section id="animated-text-boxes" className="py-20 bg-gradient-to-br from-violet-50 to-purple-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center space-y-4 mb-16">
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">Why Choose RUVA?</h2>
-              <p className="text-xl text-gray-600">Explore the benefits of using RUVA for your styling needs.</p>
+        {/* Why Choose RUVA Section */}
+        <section id="why-choose-ruva" className="py-20 bg-gradient-to-br from-violet-50 to-purple-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12">
+            {/* Text Boxes */}
+            <div>
+              <div className="text-center space-y-4 mb-16">
+                <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">Why Choose RUVA?</h2>
+                <p className="text-xl text-gray-600">Explore the benefits of using RUVA for your styling needs.</p>
+              </div>
+              <div className="space-y-8">
+                {textBoxes.map((text, index) => (
+                  <motion.div
+                    key={index}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.5 }}
+                    custom={index}
+                    variants={textBoxVariants}
+                    className="bg-white shadow-lg rounded-lg p-6 border border-purple-200"
+                  >
+                    <p className="text-lg text-gray-700">{text}</p>
+                  </motion.div>
+                ))}
+              </div>
             </div>
-            <div className="space-y-8">
-              {textBoxes.map((text, index) => (
-                <motion.div
+
+            {/* Styled Zoomable Image Boxes */}
+            <div className="grid grid-cols-2 gap-4">
+              {zoomableImages.map((image, index) => (
+                <div
                   key={index}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.5 }}
-                  custom={index}
-                  variants={textBoxVariants}
-                  className="bg-white shadow-lg rounded-lg p-6 border border-purple-200"
+                  className="relative bg-white rounded-lg shadow-lg overflow-hidden group border border-purple-200 hover:shadow-xl transition-shadow duration-300"
+                  style={{ height: "150px" }} // Adjust height to fit beside text boxes
                 >
-                  <p className="text-lg text-gray-700">{text}</p>
-                </motion.div>
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                    <p className="text-white text-sm font-medium">{image.alt}</p>
+                  </div>
+                </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* Pricing */}
-        <section id="pricing" className="py-20 bg-gradient-to-br from-purple-50 via-lavender-50 to-violet-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center space-y-4 mb-16">
-              <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">Simple, Transparent Pricing</h2>
-              <p className="text-xl text-gray-600">Affordable plans designed for Indian users</p>
-            </div>
-            {/* Add pricing tiers here */}
           </div>
         </section>
 
