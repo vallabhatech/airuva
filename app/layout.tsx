@@ -6,8 +6,9 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "RUVA AI",
-  description: "India's first AI personal style assistant",
+  title: "RUVA — Indian Fashion Stylist",
+  description:
+    "Explore Indian fashion styling with an AI chat assistant, outfit try-on demo, and sample wardrobe.",
 }
 
 export const viewport = {
