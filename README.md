@@ -1,199 +1,65 @@
+# Airuva (RUVA)
 
-## 🪷 **RUVA — India’s First AI Fashion Stylist**
+An Indian fashion styling prototype built with Next.js, React, TypeScript, and Tailwind CSS.
 
-**Style Your Soul with AI Intelligence**
+**Live app:** [airuva.vercel.app](https://airuva.vercel.app/) · **Repository:** [vallabhatech/airuva](https://github.com/vallabhatech/airuva)
 
-RUVA is an India-first AI-powered personal stylist that blends cultural fashion wisdom with modern machine learning.
-From sarees to streetwear, AR try-ons to smart wardrobes — RUVA brings the future of Indian fashion to everyone.
+## What works today
 
-🔗 **Live Demo:** [https://airuva.vercel.app/](https://airuva.vercel.app/)
-🧠 Built with **Next.js, TypeScript, Tailwind, AI Models, and AR styling tech**
+- **Stylist chat:** sends fashion questions to OpenAI through a server-side API route.
+- **Try-on demo:** lets you browse sample outfits and upload a photo; the current analysis is simulated.
+- **Wardrobe demo:** shows sample wardrobe items with search, category filters, and basic summary calculations.
+- **Product pages:** home, features, and pricing pages.
 
----
+This is an early prototype. The try-on page does not generate a real garment transfer or AR preview, and the wardrobe data is sample content rather than a saved personal closet. Authentication, persistent storage, and shopping integrations are not implemented yet.
 
-## 🌸 **Table of Contents**
+## Stack
 
-* [About RUVA](#about-ruva)
-* [Features](#features)
-* [Tech Stack](#tech-stack)
-* [Project Structure](#project-structure)
-* [Installation](#installation)
-* [Environment Variables](#environment-variables)
-* [Running Locally](#running-locally)
-* [Build & Deployment](#build--deployment)
-* [Screenshots](#screenshots)
-* [Future Roadmap](#future-roadmap)
-* [Contributing](#contributing)
-* [License](#license)
+- Next.js 14 App Router
+- React 18 and TypeScript
+- Tailwind CSS and shadcn/ui components
+- Vercel AI SDK 4 with the OpenAI provider
 
----
+## Run locally
 
-## 🪷 **About RUVA**
-
-RUVA is an intelligent styling companion built for the diverse and vibrant world of Indian fashion.
-The app provides **personalized outfit recommendations, virtual try-on AR previews, and smart wardrobe management** — powered entirely by advanced AI models.
-
-Whether you're dressing for a festival, a wedding, or a casual day out — RUVA helps you look your best.
-
----
-
-## ✨ **Core Features**
-
-### 👗 **AI-Powered Styling**
-
-* Outfit suggestions based on body type, skin tone & preferences
-* Occasion-aware looks (festivals, weddings, office, casual)
-* Trend detection based on regional styles
-
-### 🧕 **Virtual Try-On (AR)**
-
-* Try sarees, kurtas, lehengas, western wear via AR
-* Realistic fabric drape simulation
-* Skin-tone adaptive lighting
-
-### 🧳 **Smart Wardrobe**
-
-* Upload & organize your outfits
-* AI auto-tags clothes
-* Smart outfit pairing suggestions
-* Analytics: “Most worn”, “Unworn”, festive picks
-
-### 🇮🇳 **India-First Design**
-
-* Multilingual support
-* Festive mode (Diwali, Pongal, Holi, Eid, etc.)
-* Region-based fashion recommendations
-
----
-
-## 🧰 **Tech Stack**
-
-| Category             | Tools                                                |
-| -------------------- | ---------------------------------------------------- |
-| **Frontend**         | Next.js • TypeScript • React Server Components       |
-| **Styling**          | Tailwind CSS • Styled Components (if used)           |
-| **AI/ML**            | Custom Vision Models • Style Prediction Models       |
-| **AR/3D**            | WebAR APIs / Custom Try-On System                    |
-| **Deployment**       | Vercel                                               |
-| **State Management** | Zustand / Context API (based on your repo structure) |
-
----
-
-## 📁 **Project Structure**
-
-```
-airuva/
-│
-├── app/                 # Pages & routes
-├── components/          # UI components
-├── hooks/               # Custom hooks
-├── lib/                 # Utilities & helpers
-├── public/              # Assets, images
-├── styles/              # Global styles
-├── package.json
-├── tailwind.config.ts
-├── tsconfig.json
-└── next.config.mjs
-```
-
----
-
-## ⚙️ **Installation**
+Requires Node.js 20 or newer and npm.
 
 ```bash
 git clone https://github.com/vallabhatech/airuva.git
 cd airuva
-npm install
-# or
-pnpm install
+npm ci
 ```
 
----
+Create `.env.local` in the project root to enable the stylist chat:
 
-## 🔑 **Environment Variables**
-
-Create a `.env.local` file in the root:
-
-```
-NEXT_PUBLIC_API_URL=<Your API Endpoint>
-AI_MODEL_KEY=<Optional if using custom AI>
-CLOUD_STORAGE=<Image storage key>
-AR_SERVICE_KEY=<If using AR/Try-On API>
+```dotenv
+OPENAI_API_KEY=your_openai_api_key
 ```
 
-*(Add only the variables your project actually uses)*
-
----
-
-## 🏃 **Running Locally**
-
-Start the development server:
+Keep this key server-side. Do not prefix it with `NEXT_PUBLIC_` or commit it to Git.
 
 ```bash
 npm run dev
 ```
 
-Visit:
+Open [http://localhost:3000](http://localhost:3000).
 
-```
-http://localhost:3000
-```
-
----
-
-## 🚀 **Build & Deployment**
-
-To create a production build:
+## Build and deployment
 
 ```bash
 npm run build
 npm start
 ```
 
-Deploy on **Vercel**:
+The project is connected to Vercel. A push to `main` deploys the production app; pull requests can create Vercel previews. GitHub Actions runs the production build for pull requests and pushes to `main`.
 
-```bash
-vercel
-```
+## Roadmap
 
-The app is already live at:
-🔗 [https://airuva.vercel.app/](https://airuva.vercel.app/)
+- Replace simulated try-on analysis with a real, clearly evaluated image workflow.
+- Save wardrobe items per user with secure authentication and persistence.
+- Add meaningful error handling and rate limits to the AI endpoint.
+- Add automated checks for the core user flows.
 
----
+## License
 
-## 🖼️ **Screenshots**
-
-> *Add screenshots of your homepage, styling page, virtual try-on, wardrobe, etc.*
-
-Example placeholders:
-
-* 🏠 **Homepage**
-* 👗 **AI Styling**
-* 🧕 **Virtual Try-On**
-* 📊 **Smart Wardrobe**
-
----
-
-## 🛣️ **Future Roadmap**
-
-* [ ] Add voice-based styling assistant
-* [ ] Add men’s traditional wear AR
-* [ ] Add personal stylist chat
-* [ ] Add shopping integration with Indian boutiques
-* [ ] Skin-tone auto-detection from selfie
-* [ ] Regional-language content expansion
-
----
-
-## 🤝 **Contributing**
-
-Contributions are welcome!
-Feel free to open issues or pull requests.
-
----
-
-## 📜 **License**
-
-MIT License © 2024 RUVA
-Built with ❤️ in India.
-
+No license file is currently included. Contact the repository owner before reusing this code.
